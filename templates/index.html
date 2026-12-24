@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Synonym Finder</title>
+</head>
+<body>
+
+    <h1>Synonym Finder</h1>
+
+    <form method="POST">
+        <label>Enter a word:</label>
+        <input type="text" name="word" required>
+        <button type="submit">Find Synonym</button>
+    </form>
+
+    {% if result %}
+        <h3>Word: {{ word }}</h3>
+        <h3>Synonym: {{ result }}</h3>
+    {% endif %}
+
+</body>
+</html>
