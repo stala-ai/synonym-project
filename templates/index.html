@@ -1,22 +1,117 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Synonym Finder</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <h1>Synonym Finder</h1>
+    <div class="hearts hearts-one">♡</div>
+    <div class="hearts hearts-two">♡</div>
+    <div class="hearts hearts-three">♥</div>
 
-    <form method="POST">
-        <label>Enter a word:</label>
-        <input type="text" name="word" required>
-        <button type="submit">Find Synonym</button>
-    </form>
+    <main class="container">
 
-    {% if result %}
-        <h3>Word: {{ word }}</h3>
-        <h3>Synonym: {{ result }}</h3>
-    {% endif %}
+        <div class="top-heart">♡</div>
+
+        <h1>Synonym Finder</h1>
+
+        <form method="POST" id="searchForm">
+
+            <label for="word">Enter your word</label>
+
+            <input
+                type="text"
+                id="word"
+                name="word"
+                placeholder="Type a word here..."
+                required
+                autocomplete="off"
+            >
+
+            <div class="buttons">
+
+                <button type="submit" class="heart-button">
+                    Find Synonym
+                </button>
+
+                <button type="reset" class="heart-button clear-button">
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <p>Word: <strong>{{ word }}</strong></p>
+            <p>Synonym: <strong class="synonym">{{ result }}</strong></p>
+        </div>
+        {% endif %}
+
+        <button type="button" id="soundToggle" class="sound-button">
+            ♫ Sound: ON
+        </button>
+
+    </main>
+
+    <script>
+        let soundEnabled = true;
+
+        const soundToggle = document.getElementById("soundToggle");
+
+        function playClickSound() {
+            if (!soundEnabled) return;
+
+            const AudioContext =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContext) return;
+
+            const audio = new AudioContext();
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(660, audio.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(
+                880, audio.currentTime + 0.08
+            );
+
+            gain.gain.setValueAtTime(0.12, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001, audio.currentTime + 0.15
+            );
+
+            oscillator.start();
+            oscillator.stop(audio.currentTime + 0.15);
+
+            oscillator.onended = () => audio.close();
+        }
+
+        document.querySelectorAll(".heart-button").forEach(button => {
+            button.addEventListener("click", playClickSound);
+        });
+
+        soundToggle.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+
+            soundToggle.textContent = soundEnabled
+                ? "♫ Sound: ON"
+                : "♫ Sound: OFF";
+
+            if (soundEnabled) playClickSound();
+        });
+    </script>
 
 </body>
 </html>

@@ -1,0 +1,168 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe1ed, #ffc1d9, #f7a8cd);
+    overflow: hidden;
+    color: #87415f;
+}
+
+.container {
+    width: 90%;
+    max-width: 460px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 35px;
+    box-shadow: 0 15px 45px rgba(190, 83, 132, 0.18);
+    position: relative;
+    z-index: 2;
+}
+
+.top-heart {
+    font-size: 48px;
+    color: #ee82b0;
+}
+
+h1 {
+    color: #d85b94;
+    font-size: 32px;
+    margin: 5px 0 30px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #f8c3da;
+    border-radius: 20px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    background: #fff8fb;
+    color: #87415f;
+}
+
+input:focus {
+    border-color: #e77eac;
+    box-shadow: 0 0 10px #f8c3da;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.heart-button {
+    width: 145px;
+    height: 125px;
+    border: none;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    background: #ed83b1;
+    clip-path: polygon(
+        50% 95%, 10% 58%, 0% 36%, 5% 17%,
+        22% 5%, 39% 10%, 50% 27%,
+        61% 10%, 78% 5%, 95% 17%,
+        100% 36%, 90% 58%
+    );
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.heart-button:hover {
+    transform: scale(1.08);
+    filter: brightness(1.06);
+}
+
+.clear-button {
+    background: #d98dbd;
+}
+
+.result {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8c3da;
+    border-radius: 25px;
+    border: 1px solid #efa4c5;
+    color: #87415f;
+}
+
+.synonym {
+    color: #c43f7d;
+    font-size: 20px;
+}
+
+.sound-button {
+    margin-top: 25px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #ffe1ed;
+    color: #bd5988;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hearts {
+    position: fixed;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 90px;
+    z-index: 1;
+}
+
+.hearts-one {
+    top: 8%;
+    left: 10%;
+}
+
+.hearts-two {
+    bottom: 8%;
+    right: 10%;
+    font-size: 120px;
+}
+
+.hearts-three {
+    top: 15%;
+    right: 15%;
+    font-size: 55px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .heart-button {
+        width: 125px;
+        height: 110px;
+        font-size: 13px;
+    }
+}
