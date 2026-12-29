@@ -1,1 +1,1 @@
-Automatic deployment test
+Testing automatic deployment
